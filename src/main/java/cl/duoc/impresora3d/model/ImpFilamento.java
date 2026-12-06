@@ -1,4 +1,4 @@
 package cl.duoc.impresora3d.model;
 
-public class Resina {
+public class ImpFilamento {
 }

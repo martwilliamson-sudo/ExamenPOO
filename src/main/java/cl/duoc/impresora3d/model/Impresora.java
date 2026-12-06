@@ -1,76 +1,85 @@
 package cl.duoc.impresora3d.model;
 
-public class Impresora {
+public abstract class Impresora {
 
-    private int codigo;
+    private String codigo;
     private String nombre;
     private int costoInicial;
     private int vidaUtil;
-    private String Uso;
+    private int consumoElectrico;
 
-    public Impresora(int codigo, String nombre, int costoInicial, int vidaUtil, String uso) {
-        this.codigo = codigo;
-        this.nombre = nombre;
-        this.costoInicial = costoInicial;
-        this.vidaUtil = vidaUtil;
-        Uso = uso;
+
+    protected Impresora(String nombre, int costoInicial, int vidaUtil, int consumoElectrico){
+        setNombre(nombre);
+        setCostoInicial(costoInicial);
+        setVidaUtil(vidaUtil);
+        setConsumoElectrico(consumoElectrico);
     }
-
-    //Debemos crear las verificaciones en getter and setter
-    //Agregar protected y obtener costos
-
-    public Impresora(int codigo) {
-        this.codigo = codigo;
-    }
-
-    public int getCodigo() {
+    //CODIGO
+    public String getCodigo() {
         return codigo;
     }
 
-    public void setCodigo(int codigo) {
-        this.codigo = codigo;
+    public void setCodigo(String codigo){
+        if (codigo==null || codigo.isBlank()){
+            throw new IllegalArgumentException("El codigo no puede estar en blanco");
+        }
+        this.codigo = codigo.trim();
     }
-
-    public int getCostoInicial() {
-        return costoInicial;
-    }
-
-    public void setCostoInicial(int costoInicial) {
-        this.costoInicial = costoInicial;
-    }
-
-    public String getNombre() {
+    //NOMBRE
+    public String getNombre(){
         return nombre;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setNombre(String nombre){
+        if (nombre == null || nombre.isBlank()){
+            throw new IllegalArgumentException("El nombre no puede estar vacio");
+        }
+        this.nombre = nombre.trim();
+    }
+    //COSTO INICIAL
+    public int getCostoInicial(){
+        return costoInicial;
     }
 
-    public int getVidaUtil() {
+    public void setCostoInicial(int costoInicial){
+        if (costoInicial < 0){
+            throw new IllegalArgumentException("El costo inicial debe ser mayor a 0");
+        }
+        this.costoInicial = costoInicial;
+    }
+    //VIDA UTIL
+    public int getVidaUtil(){
         return vidaUtil;
     }
 
-    public void setVidaUtil(int vidaUtil) {
+    public void setVidaUtil(int vidaUtil){
+        if (vidaUtil < 0){
+            throw new IllegalArgumentException("La vida util debe ser mayor a 0");
+        }
         this.vidaUtil = vidaUtil;
     }
-
-    public String getUso() {
-        return Uso;
+    //CONSUMO ELECTRICO
+    public int getConsumoElectrico(){
+        return consumoElectrico;
     }
 
-    public void setUso(String uso) {
-        Uso = uso;
+    public void setConsumoElectrico(int consumoElectrico){
+        if (consumoElectrico < 0 ){
+            throw new IllegalArgumentException("El consumo electrico debe ser mayor a 0");
+        }
+        this.consumoElectrico = consumoElectrico;
     }
 
-    @Override
-    public String toString() {
-        return "Impresora{" +
-                "codigo=" + codigo +
-                ", nombre='" + nombre + '\'' +
-                ", costoInicial=" + costoInicial +
-                ", vidaUtil=" + vidaUtil +
-                ", Uso='" + Uso + '\'' +
-                '}';
-    }
+    public abstract String getTipo();
+
+    public abstract double calcularCostoMaterial();
+
+    public abstract double calcularCostoElectricidad();
+
+    public abstract double calcularCostoMaquina();
+
+
+
+
 }
