@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" prefHeight="297.0" prefWidth="515.0" spacing="16.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.impresora3d.controller.CotizacionController">
+   <children>
+      <Label text="Cotizaciones" />
+      <HBox prefHeight="248.0" prefWidth="445.0">
+         <children>
+            <VBox prefHeight="248.0" prefWidth="253.0" />
+            <VBox prefHeight="248.0" prefWidth="257.0">
+               <children>
+                  <TableView prefHeight="200.0" prefWidth="200.0">
+                    <columns>
+                      <TableColumn prefWidth="75.0" text="C1" />
+                      <TableColumn prefWidth="75.0" text="C2" />
+                    </columns>
+                  </TableView>
+                  <Button fx:id="btnVolver" mnemonicParsing="false" onAction="#onVolver" text="Volver" />
+               </children>
+            </VBox>
+         </children></HBox>
+   </children>
+</VBox>

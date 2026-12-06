@@ -9,5 +9,10 @@
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
     <Label fx:id="welcomeLabel" text="Impresion 3D - Gestion Total" />
-   <VBox prefHeight="200.0" prefWidth="100.0" />
+   <VBox prefHeight="200.0" prefWidth="100.0">
+      <children>
+         <Button fx:id="btnImpresoras" alignment="TOP_CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onImpresoras" text="Impresoras" textAlignment="CENTER" />
+         <Button fx:id="btnInventario" mnemonicParsing="false" onAction="#onInventario" text="Inventario" />
+         <Button fx:id="btnCotizaciones" mnemonicParsing="false" onAction="#onCotizaciones" text="Cotizaciones" />
+      </children></VBox>
 </VBox>
