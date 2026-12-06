@@ -2,7 +2,7 @@ package cl.duoc.impresora3d.model;
 
 public abstract class Impresora {
 
-    private String codigo;
+    private int id;
     private String nombre;
     private int costoInicial;
     private int vidaUtil;
@@ -15,16 +15,16 @@ public abstract class Impresora {
         setVidaUtil(vidaUtil);
         setConsumoElectrico(consumoElectrico);
     }
-    //CODIGO
-    public String getCodigo() {
-        return codigo;
+    //ID
+    public int getId() {
+        return id;
     }
 
-    public void setCodigo(String codigo){
-        if (codigo==null || codigo.isBlank()){
-            throw new IllegalArgumentException("El codigo no puede estar en blanco");
+    public void setId(int id){
+        if (id < 0){
+            throw new IllegalArgumentException("El identificador no puede ser negativo");
         }
-        this.codigo = codigo.trim();
+        this.id = id;
     }
     //NOMBRE
     public String getNombre(){
