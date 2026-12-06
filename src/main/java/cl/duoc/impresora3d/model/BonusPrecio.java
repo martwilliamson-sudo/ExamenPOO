@@ -1,4 +1,4 @@
-package cl.duoc.Impresora3D.model;
+package cl.duoc.impresora3d.model;
 
 public interface BonusPrecio {
 
