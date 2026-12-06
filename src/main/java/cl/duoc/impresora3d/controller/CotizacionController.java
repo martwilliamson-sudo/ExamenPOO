@@ -1,8 +1,16 @@
 package cl.duoc.impresora3d.controller;
 
+import cl.duoc.impresora3d.App;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.Locale;
 
 public class CotizacionController {
@@ -13,10 +21,11 @@ public class CotizacionController {
 
 
 
+
     @FXML
-    private void onVolver(){
+    private void onVolver() throws IOException {
 
-
+        App.cambiarVista("/cl/duoc/impresora3d/view/main-view.fxml");
 
     }
 

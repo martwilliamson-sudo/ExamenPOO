@@ -13,6 +13,6 @@
       <children>
          <Button fx:id="btnImpresoras" alignment="TOP_CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onImpresoras" text="Impresoras" textAlignment="CENTER" />
          <Button fx:id="btnInventario" mnemonicParsing="false" onAction="#onInventario" text="Inventario" />
-         <Button fx:id="btnCotizaciones" mnemonicParsing="false" onAction="#onCotizaciones" text="Cotizaciones" />
+         <Button fx:id="btnCotizacion" mnemonicParsing="false" onAction="#onCotizacion" text="Cotizaciones" />
       </children></VBox>
 </VBox>
