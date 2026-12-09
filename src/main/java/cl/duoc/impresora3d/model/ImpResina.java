@@ -4,28 +4,28 @@ public class ImpResina extends Impresora {
 
     public static final String TIPO = "Resina";
 
-    private int longitudOnda;
+    private int longitudOndaImpresora;
     private boolean paraResinaDental;
 
-    public ImpResina(String nombre, int costoInicial, int vidaUtil, int consumoElectrico, int longitudOnda, boolean paraResinaDental) {
+    public ImpResina(String nombre, int costoInicial, int vidaUtil, int consumoElectrico, int longitudOndaImpresora, boolean paraResinaDental) {
         super(nombre,costoInicial,vidaUtil,consumoElectrico);
-        setLongitudOnda(longitudOnda);
+        setLongitudOndaImpresora(longitudOndaImpresora);
         setParaResinaDental(paraResinaDental);
     }
 
-    public int getLongitudOnda (){
-        return longitudOnda;
+    public int getLongitudOndaImpresora(){
+        return longitudOndaImpresora;
     }
 
-    public void setLongitudOnda(int longitudOnda) {
-        boolean longitudValida = longitudOnda == 405
-                || longitudOnda == 385
-                || longitudOnda == 365;
+    public void setLongitudOndaImpresora(int longitudOndaImpresora) {
+        boolean longitudValidaImpresora = longitudOndaImpresora == 405
+                || longitudOndaImpresora == 385
+                || longitudOndaImpresora == 365;
 
-        if (!longitudValida) {
+        if (!longitudValidaImpresora) {
             throw new IllegalArgumentException("Debe elegir una longitud de onda válida");
         }
-        this.longitudOnda = longitudOnda;
+        this.longitudOndaImpresora = longitudOndaImpresora;
     }
 
     public boolean isParaResinaDental(){
