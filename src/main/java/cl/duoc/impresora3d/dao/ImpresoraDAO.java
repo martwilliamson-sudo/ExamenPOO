@@ -13,7 +13,7 @@ public interface ImpresoraDAO {
     //INSERTAR
     void insertarImpresora(Impresora impresora) throws PersistenciaException;
 
-    void inertarInsumo(Insumo insumo) throws PersistenciaException;
+    void insertarInsumo(Insumo insumo) throws PersistenciaException;
     //ACTUALIZAR
     void actualizarImpresora(Impresora impresora) throws PersistenciaException;
 
