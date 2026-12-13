@@ -1,20 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<VBox alignment="CENTER" prefHeight="451.0" prefWidth="759.0" spacing="16.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.impresora3d.controller.ImpresorasController">
+<VBox alignment="CENTER" prefHeight="451.0" prefWidth="759.0" spacing="16.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.impresora3d.controller.ImpresorasController">
    <children>
       <Label text="Impresoras" />
       <HBox prefHeight="344.0" prefWidth="752.0">
@@ -44,7 +33,7 @@
                         <Label prefHeight="17.0" prefWidth="87.0" text="Vida Util (Horas)" GridPane.rowIndex="3" />
                         <Label text="Consumo Electrico (Watts)" GridPane.rowIndex="4" />
                         <Label text="Tipo" />
-                        <ComboBox prefWidth="150.0" promptText="Seleccione" GridPane.columnIndex="1" />
+                        <ComboBox fx:id="cbTipoImpresora" prefWidth="150.0" promptText="Seleccione" GridPane.columnIndex="1" />
                      </children>
                   </GridPane>
                   <Separator prefWidth="200.0" />
@@ -83,28 +72,40 @@
                         <Label text="Longuitud de Onda (nm)" />
                         <Label text="Uso Dental?" GridPane.rowIndex="1" />
                         <TextField fx:id="txtLongOndaImpresora" GridPane.columnIndex="1" />
-                        <CheckBox mnemonicParsing="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <CheckBox fx:id="chkUsoDental" mnemonicParsing="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                      </children>
                   </GridPane>
                </children>
             </VBox>
             <VBox prefHeight="344.0" prefWidth="457.0">
                <children>
-                  <TableView prefHeight="276.0" prefWidth="480.0">
+                  <TableView fx:id="tblImpresoras" prefHeight="276.0" prefWidth="480.0">
                     <columns>
-                      <TableColumn prefWidth="75.0" text="ID" />
-                      <TableColumn prefWidth="75.0" text="Tipo" />
-                        <TableColumn prefWidth="75.0" text="Nombre" />
-                        <TableColumn prefWidth="75.0" text="Costo Inicial" />
-                        <TableColumn prefWidth="75.0" text="Vida Util" />
-                        <TableColumn prefWidth="75.0" text="Consumo Electrico" />
+                      <TableColumn fx:id="colIdImpresoras" prefWidth="75.0" text="ID" />
+                      <TableColumn fx:id="colTipoImpresoras" prefWidth="75.0" text="Tipo" />
+                        <TableColumn fx:id="colNombreImpresoras" prefWidth="75.0" text="Nombre" />
+                        <TableColumn fx:id="colCostoImpresoras" prefWidth="75.0" text="Costo Inicial" />
+                        <TableColumn fx:id="colVidaUtilImpresoras" prefWidth="75.0" text="Vida Util" />
+                        <TableColumn fx:id="colConsumoImpresoras" prefWidth="75.0" text="Consumo Electrico" />
                     </columns>
                   </TableView>
-                  <Button fx:id="btnVolver" mnemonicParsing="false" onAction="#onVolver" text="Volver" />
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Button fx:id="btnVolver" mnemonicParsing="false" onAction="#onVolver" text="Volver" />
+                        <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onEliminar" text="Eliminar" />
+                        <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onEditar" text="Editar" />
+                     </children>
+                  </HBox>
                </children>
             </VBox>
          </children>
       </HBox>
-      <Label text="Alertas" />
+      <HBox prefHeight="100.0" prefWidth="200.0">
+         <children>
+                     <Button fx:id="btnRegistrar" mnemonicParsing="false" onAction="#onRegistrar" text="Registrar" />
+            <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#onCancelar" text="Cancelar Edicion" />
+         </children>
+      </HBox>
+      <Label fx:id="lblMensajeImpresoras" text="Alertas" />
    </children>
 </VBox>
