@@ -1,0 +1,4 @@
+- Terminar las vistas
+- Terminar los controller
+- Conexion a base de datos
+- 
