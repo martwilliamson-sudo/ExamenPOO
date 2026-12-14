@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" prefHeight="800" prefWidth="1360" spacing="16" styleClass="pantalla" stylesheets="@impresora3d.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.impresora3d.controller.MainController">
+ <Label fx:id="welcomeLabel" styleClass="titulo-menu" text="Gestion3D" />
+ <Label styleClass="subtitulo" text="Sistema de gestión integral" />
+ <Button fx:id="btnImpresoras" maxHeight="Infinity" maxWidth="Infinity" onAction="#onImpresoras" prefHeight="160" styleClass="menu-impresoras" text="Impresoras&#10;Gestionar equipos" textAlignment="CENTER" wrapText="true" VBox.vgrow="ALWAYS" />
+ <Button fx:id="btnInventario" maxHeight="Infinity" maxWidth="Infinity" onAction="#onInventario" prefHeight="160" styleClass="menu-inventario" text="Inventario&#10;Gestionar materiales" textAlignment="CENTER" wrapText="true" VBox.vgrow="ALWAYS" />
+ <Button fx:id="btnCotizacion" maxHeight="Infinity" maxWidth="Infinity" onAction="#onCotizacion" prefHeight="160" styleClass="menu-cotizaciones" text="Cotizaciones&#10;Calcular costos" textAlignment="CENTER" wrapText="true" VBox.vgrow="ALWAYS" />
+ <HBox alignment="CENTER_RIGHT" spacing="10">
+  <Label styleClass="subtitulo" text="Respaldo de datos" />
+  <Region HBox.hgrow="ALWAYS" />
+  <Button onAction="#onImportar" styleClass="boton-respaldo" text="Importar" />
+  <Button onAction="#onExportar" styleClass="boton-respaldo" text="Exportar" />
+ </HBox>
+</VBox>
